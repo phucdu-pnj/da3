@@ -1,5 +1,4 @@
 from pathlib import Path
-
 import numpy as np
 import pandas as pd
 
@@ -8,9 +7,6 @@ OUTPUT_PATH = PROJECT_ROOT / "data" / "student_scores.csv"
 
 
 def main(n_samples: int = 500, seed: int = 42) -> None:
-    if n_samples < 1:
-        raise ValueError("n_samples must be at least 1")
-
     rng = np.random.default_rng(seed)
     hours = rng.uniform(0, 20, n_samples)
     attendance = rng.uniform(50, 100, n_samples)

@@ -3,13 +3,10 @@ services:
     name: student-score-regression
     runtime: python
     plan: free
-    buildCommand: >-
-      pip install -r requirements.txt
-      && python traning/generate_data.py
-      && python traning/train_model.py
+    buildCommand: pip install -r requirements.txt
     startCommand: >-
       voila app.ipynb --no-browser
       --Voila.ip=0.0.0.0 --Voila.port=$PORT
     envVars:
       - key: PYTHON_VERSION
-        value: 3.12.10
+        value: 3.11.9
